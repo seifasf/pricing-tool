@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing Management System - Professional Edition</title>
+  <!-- Modern Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Bootstrap & DataTables -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/jquery.dataTables.min.css" />
+  <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.dataTables.min.css" />
+  <!-- jsPDF for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.29/jspdf.plugin.autotable.min.js"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="./Style.css" />
+</head>
+
+<body>
+  <!-- Professional Header -->
+  <div class="hero-header">
+    <div class="card-header position-relative">
+      <!-- Refresh Button - Top Right Small -->
+      <button class="refresh-btn-small" onclick="location.reload()" title="Refresh Data">
+        <i class="fas fa-sync-alt"></i>
+      </button>
+
+      <div class="row align-items-center">
+        <!-- Professional Header Title -->
+        <div class="col-12 text-center mb-4">
+          <h1 class="headerTitle">
+            <i class="fas fa-file-invoice-dollar"></i>
+            Kwesi Quotation
+          </h1>
+        </div>
+
+                                   <div class="col-md-12 text-center">
+           <h5 class="mb-3">
+             <i class="fas fa-handshake"></i>
+             Deal ID: <span id="deal-id">Loading...</span>
+           </h5>
+           <h5 class="mb-3">
+             <i class="fas fa-file-invoice"></i>
+             Estimate ID:<select id="estimate-dropdown" class="estimate-dropdown">
+               <option value="">Select ID</option>
+             </select>
+           </h5>
+           <h5 class="mb-3">
+             <i class="fas fa-user-circle"></i>
+             User ID: <span id="user-id">Loading...</span>
+           </h5>
+         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Table Section -->
+  <div class="table-container">
+    <div class="table-header">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h3 class="table-title">
+            <i class="fas fa-table"></i>
+            Product Pricing Management
+          </h3>
+           <button id="globalResetBtn" class="btn btn-warning btn-sm">
+                        <i class="fas fa-undo"></i> Reset Table
+                    </button>
+          <p class="table-subtitle">
+            <i class="fas fa-info-circle me-1"></i>
+            Double-click any cell to edit • Product Name column stays fixed
+            during scroll
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Only for Commercial Managers -->
+    <div id="commercialDivInputs" class="row m-3">
+      <div class="col-md-3">
+        <label for="globalProfitPercentage" class="form-label">Profit Percentage</label>
+        <input type="number" id="globalProfitPercentage" class="form-control" step="0.1" value="" />
+      </div>
+      <div class="col-md-3">
+        <label for="globalTax" class="form-label">Tax Percentage</label>
+        <input type="number" id="globalTax" class="form-control" step="0.1" value="" />
+      </div>
+      <div class="col-md-3">
+        <label for="globalConversion" class="form-label">Conversion Rate (USD)</label>
+        <input type="number" id="globalConversion" class="form-control" step="0.01" value="30.5" />
+      </div>
+              <div class="col-md-3">
+          <label for="globalCurrency" class="form-label">Currency</label>
+          <select id="globalConversion" class="form-control">
+            <option value="USD" selected>USD</option>
+            <option value="TL">TL</option>
+          </select>
+        </div>
+    </div>
+
+    <div class="table-responsive" style="overflow-x: auto">
+      <table id="yourTableId" class="display nowrap table table-bordered" style="width: 100%">
+        <thead>
+          <tr>
+            <div class="yomna">
+          </div>
+           <th>NO</th>
+            <th>BARCODE</th>
+            <th>PRODUCT NAME</th>
+            <th>ACTIVE INGREDIENT</th>
+            <th>QTY</th>
+            <th>PRICE 1</th>
+            <th>TARGET PRICE</th>
+            <th>LAST PRICE</th>
+            <th>TOTAL</th>
+            <th>EXP DATE</th>
+            <th>COMPANY</th>
+            <th>ORIGIN</th>
+            <th>MARKET SHARES</th>
+            <th>CUSTOMER RESPONSE</th>
+            <th>CLASSIFICATION</th>
+            <th>CUSTOMER NOTE</th>
+            <th>MF</th>
+            <th>PURCHASE PRICE</th>
+            <th>TAX</th>
+            <th>PURCHASE PRICE W/ TAX</th>
+            <th>PROFIT PERCENTAGE</th>
+            <th>PROFIT PER UNIT</th>
+            <th>TOTAL PROFIT</th>
+            <th>SELLING PRICE</th>
+            <th>CONVERSION</th>
+            <th>SELLING PRICE/TL</th>
+            <th>SELLING PRICE/USD</th>
+          </tr>
+        </thead>
+        <tbody id="dynamicTableBody">
+          <!-- JS will populate this -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="row mt-4">
+    <div class="col-auto">
+      <button id="saveDataBtn" class="btn btn-success">💾 Save Data</button>
+    </div>
+    <div class="col-auto">
+      <button id="createEstimateBtn" class="btn btn-primary">
+        📄 Create Estimate
+      </button>
+    </div>
+    <div class="col-auto">
+      <button id="UpdateEstimateBtn" class="btn btn-primary">
+        📄 Update Estimate
+      </button>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay d-none">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p class="loading-text mt-3">Processing export...</p>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://api.bitrix24.com/api/v1/"></script>
+  <!-- Load dependencies first -->
+  <script src="./Cdns/pizzip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/docxtemplater/3.32.1/docxtemplater.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+  <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
+  <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+  <script src="./Script.js"></script>
+</body>
+
+</html>
